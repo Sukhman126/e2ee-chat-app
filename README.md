@@ -243,71 +243,7 @@ confidentiality and integrity both hold.
 
 ---
 
-## 8. Viva / Presentation Talking Points
-
-Use these to explain the project confidently in a demo or oral exam:
-
-1. **"Why hybrid encryption instead of pure RSA or pure AES?"**
-   RSA is slow and has strict message-size limits — unsuitable for encrypting
-   arbitrary-length chat text directly. AES is fast but needs a shared secret.
-   Hybrid encryption gets the best of both: RSA solves *key distribution*
-   (asymmetric), AES does the *actual bulk encryption* (symmetric, fast).
-
-2. **"Why generate a new AES key for every message instead of reusing one?"**
-   Limits blast radius (compromising one message's key doesn't expose others),
-   and trivially avoids nonce-reuse issues with GCM, since key+nonce pairs are
-   never repeated.
-
-3. **"Why AES-GCM specifically, not AES-CBC + separate HMAC?"**
-   GCM is an AEAD cipher — it gives confidentiality *and* integrity/authenticity
-   in one pass, with a built-in authentication tag. It's simpler and less
-   error-prone than manually combining encryption and HMAC (a classic source of
-   real-world implementation bugs like padding-oracle attacks).
-
-4. **"How do you prove the server never sees plaintext?"**
-   Structurally: `server/` has no `cryptography` decryption imports and no
-   private-key code anywhere. Empirically: run the attacker's sniffer against
-   the server's own traffic — even the server's logs show only
-   `"Relaying opaque envelope ... server cannot read it"`.
-
-5. **"What happens if an attacker tampers with a captured message and replays it?"**
-   Two independent defenses catch it: (a) the AES-GCM auth tag fails if a single
-   bit is altered, since sender/recipient are bound in as associated data; (b) the
-   timestamp + freshness window rejects anything replayed outside a short window,
-   and the `message_id` UUID gives protocol room for de-duplication.
-
-6. **"What's the biggest limitation of this design?"**
-   No authenticated key verification — a server that's compromised or malicious
-   at registration time could hand out a substituted public key to enable a MITM
-   at the *key-exchange* step (not the crypto itself). Signal-style fingerprint
-   verification is the standard fix, and is called out explicitly as future work.
-
-7. **"Where is the private key stored, and why does that matter?"**
-   In the OS-native credential store via `keyring` (Keychain/Credential
-   Locker/Secret Service), never as a plaintext file. This matters because a
-   private key sitting in a plaintext file is trivially exfiltrated by anything
-   with filesystem read access; OS keystores add access control and, on most
-   platforms, encryption at rest tied to the user's login.
-
----
-
-## 9. Screenshots Guidance (for your report/demo)
-
-Capture these for a compelling before/after story:
-
-1. **Server terminal** — startup banner + a `Relaying opaque envelope ...` log line.
-2. **Client A and Client B terminals side-by-side** — a live conversation with the
-   Rich UI, showing plaintext on screen plus the "↳ wire ciphertext: ..." preview line.
-3. **Attacker sniffer terminal** — mid-capture, showing the `⚠`/`✔` verdict lines
-   proving fields are opaque.
-4. **Attacker analysis report** — the entropy + forged-key decryption attempt output,
-   ending in "Confidentiality and integrity both hold."
-5. *(Optional, advanced)* **Wireshark** capture filtered on the server's port, with
-   a packet's TCP payload expanded to visually show the base64 ciphertext fields.
-
----
-
-## 10. Running Tests / Quick Sanity Check
+## 8. Running Tests / Quick Sanity Check
 
 A minimal manual smoke test without any UI, useful for grading/CI:
 
@@ -326,7 +262,7 @@ EOF
 
 ---
 
-## 11. Disclaimer
+## 9. Disclaimer
 
 This project is built for **educational / academic demonstration** purposes
 (security coursework, viva demos, portfolio projects). The attacker tooling in
