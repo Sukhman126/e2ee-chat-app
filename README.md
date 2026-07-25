@@ -14,8 +14,8 @@ content**, only routing metadata (who talked to whom, when).
 ## 1. How It Works (Architecture)
 
 ```
- ┌────────────┐        register public key          ┌──────────────────┐        register public key       ┌────────────┐
- │  Client A  │ ───────────────────────────────────► │                  │ ◄─────────────────────────────── │  Client B  │
+ ┌────────────┐        register public key            ┌──────────────────┐        register public key        ┌────────────┐
+ │  Client A  │ ───────────────────────────────────►  │                  │ ◄───────────────────────────────  │  Client B  │
  │  (Alice)   │                                       │   Flask + Socket │                                   │  (Bob)     │
  │            │ ◄─────────── ciphertext only ──────── │      IO Server   │ ─────────── ciphertext only ────► │            │
  └────────────┘        (relay, never decrypts)        └──────────────────┘                                   └────────────┘
