@@ -1,0 +1,35 @@
+# ==============================================================================
+# E2EE Chat App - Python Dependencies
+# Tested on Python 3.10+
+# ==============================================================================
+
+# --- Server ---
+Flask==3.0.3
+Flask-SocketIO==5.3.6
+# eventlet==0.36.1  # optional: only needed if you set E2EE_SOCKETIO_ASYNC_MODE=eventlet
+python-socketio==5.11.2
+python-engineio==4.9.0
+
+# --- Client ---
+python-socketio[client]==5.11.2
+requests==2.32.3
+
+# --- Cryptography ---
+cryptography==42.0.8
+
+# --- OAuth (optional Google login) ---
+google-auth-oauthlib==1.2.0
+google-auth==2.29.0
+
+# --- Secure local key storage ---
+keyring==25.2.1
+
+# --- Attacker toolkit ---
+scapy==2.5.0
+
+# --- CLI / UX ---
+rich==13.7.1
+colorama==0.4.6
+
+# --- Utilities ---
+python-dotenv==1.0.1
