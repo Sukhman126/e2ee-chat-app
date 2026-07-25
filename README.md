@@ -5,6 +5,14 @@ It proves — live, on a real WiFi network — that a **relay server** and a **n
 can see the traffic between two chat clients and still learn **nothing about the message
 content**, only routing metadata (who talked to whom, when).
 
+
+
+<img width="2720" height="1840" alt="e2ee_chat_architecture" src="https://github.com/user-attachments/assets/483805dd-a87d-4916-980c-582f77c92d59" />
+
+
+
+<img width="1284" height="363" alt="Screenshot 2026-07-25 173239" src="https://github.com/user-attachments/assets/c6458f7e-b617-4bc5-829c-6dc4a9cc800b" />
+
 ```
 1 Server (blind relay)  +  2 Clients (do all the crypto)  +  1 Attacker (sniffs the wire)
 ```
